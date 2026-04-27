@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Dental La Mejostilla · Cáceres</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0D0D0B;
+  --bg2:#141412;
+  --bg3:#1C1C19;
+  --gold:#C8A96E;
+  --gold2:#E8CBAA;
+  --white:#F5F2EC;
+  --muted:#8A8880;
+  --border:rgba(200,169,110,0.15);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'Outfit',system-ui,sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:var(--sans);
+  background:var(--bg);
+  color:var(--white);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* CURSOR */
+.cursor{
+  width:8px;height:8px;
+  background:var(--gold);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform 0.1s;
+}
+.cursor-ring{
+  width:36px;height:36px;
+  border:1px solid rgba(200,169,110,0.4);
+  border-radius:50%;
+  position:fixed;top:0;left:0;
+  pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:all 0.18s ease;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 5vw;
+  transition:padding 0.4s,background 0.4s;
+}
+nav.scrolled{
+  background:rgba(13,13,11,0.95);
+  backdrop-filter:blur(20px);
+  padding:1rem 5vw;
+  border-bottom:1px solid var(--border);
+}
+.logo{
+  font-family:var(--serif);
+  font-size:1.2rem;font-weight:400;
+  color:var(--white);text-decoration:none;
+  letter-spacing:0.02em;
+}
+.logo span{color:var(--gold);font-style:italic}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{
+  font-size:0.72rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-btn{
+  font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--bg);background:var(--gold);
+  padding:0.65rem 1.6rem;text-decoration:none;
+  transition:background 0.2s,transform 0.15s;font-weight:500;
+}
+.nav-btn:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:0 8vw 8vh;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom, rgba(13,13,11,0.3) 0%, rgba(13,13,11,0.85) 100%),
+    url('https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=1400&q=80') center/cover no-repeat;
+}
+.hero-grain{
+  position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity:0.4;pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:0.8rem;
+  font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.8rem;
+  position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1s 0.2s forwards;
+}
+.hero-tag::before{content:'';display:block;width:2.5rem;height:1px;background:var(--gold)}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(3.5rem,8vw,7.5rem);
+  font-weight:400;line-height:1.02;
+  letter-spacing:-0.02em;
+  position:relative;z-index:2;
+  max-width:14ch;
+  opacity:0;animation:fadeUp 1s 0.4s forwards;
+}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero-sub{
+  font-size:1rem;font-weight:300;color:rgba(245,242,236,0.6);
+  line-height:1.7;max-width:42ch;margin-top:1.8rem;
+  position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1s 0.6s forwards;
+}
+.hero-actions{
+  display:flex;gap:1.2rem;align-items:center;margin-top:2.8rem;
+  position:relative;z-index:2;
+  opacity:0;animation:fadeUp 1s 0.8s forwards;
+}
+.btn-gold{
+  background:var(--gold);color:var(--bg);
+  padding:1rem 2.5rem;font-size:0.8rem;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.2s;display:inline-block;
+}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-outline{
+  border:1px solid rgba(200,169,110,0.35);color:var(--gold2);
+  padding:1rem 2.5rem;font-size:0.8rem;font-weight:400;
+  letter-spacing:0.12em;text-transform:uppercase;
+  text-decoration:none;transition:all 0.2s;display:inline-block;
+}
+.btn-outline:hover{border-color:var(--gold);background:rgba(200,169,110,0.08)}
+
+.hero-scroll{
+  position:absolute;right:5vw;bottom:8vh;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:0.6rem;
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--muted);
+  opacity:0;animation:fadeUp 1s 1.2s forwards;
+}
+.scroll-line{
+  width:1px;height:60px;background:var(--border);
+  position:relative;overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;top:-100%;left:0;right:0;
+  height:100%;background:var(--gold);
+  animation:scrollAnim 2s 1.5s infinite;
+}
+
+.hero-stat{
+  position:absolute;right:5vw;top:50%;transform:translateY(-50%);
+  z-index:2;text-align:right;
+  opacity:0;animation:fadeUp 1s 1s forwards;
+}
+.hero-stat-num{
+  font-family:var(--serif);font-size:5rem;font-weight:400;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(200,169,110,0.4);
+  line-height:1;
+}
+.hero-stat-label{
+  font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);margin-top:0.3rem;
+}
+
+/* STRIP */
+.strip{
+  display:flex;justify-content:center;flex-wrap:wrap;
+  gap:0;background:var(--bg3);
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.strip-item{
+  padding:1.2rem 3rem;
+  font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);border-right:1px solid var(--border);
+  display:flex;align-items:center;gap:0.6rem;
+  transition:color 0.2s;
+}
+.strip-item:last-child{border-right:none}
+.strip-item:hover{color:var(--gold)}
+.strip-dot{width:4px;height:4px;background:var(--gold);border-radius:50%;flex-shrink:0}
+
+/* SECTION BASE */
+.section{padding:9rem 8vw}
+.s-label{
+  font-size:0.68rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;font-weight:400;
+  display:flex;align-items:center;gap:0.8rem;
+}
+.s-label::before{content:'';display:block;width:2rem;height:1px;background:var(--gold)}
+h2{
+  font-family:var(--serif);
+  font-size:clamp(2.2rem,4vw,3.8rem);
+  font-weight:400;line-height:1.1;
+  letter-spacing:-0.01em;
+}
+h2 em{font-style:italic;color:var(--gold)}
+
+/* SERVICES */
+.services-section{background:var(--bg2)}
+.services-header{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:5rem;flex-wrap:wrap;gap:2rem;
+}
+.services-header p{
+  font-size:0.95rem;color:var(--muted);
+  max-width:38ch;line-height:1.7;font-weight:300;
+}
+.services-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+}
+.service-card{
+  background:var(--bg2);padding:3rem 2.5rem;
+  position:relative;overflow:hidden;
+  transition:background 0.4s;
+}
+.service-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(200,169,110,0.05),transparent);
+  opacity:0;transition:opacity 0.4s;
+}
+.service-card:hover{background:var(--bg3)}
+.service-card:hover::before{opacity:1}
+.service-num{
+  font-family:var(--serif);font-size:3.5rem;font-weight:400;
+  color:transparent;-webkit-text-stroke:1px var(--border);
+  line-height:1;margin-bottom:1.5rem;
+  transition:color 0.4s,-webkit-text-stroke 0.4s;
+}
+.service-card:hover .service-num{
+  color:var(--gold);-webkit-text-stroke:1px var(--gold);
+  opacity:0.3;
+}
+.service-card h3{
+  font-family:var(--serif);font-size:1.4rem;font-weight:400;
+  margin-bottom:1rem;color:var(--white);
+}
+.service-card p{font-size:0.85rem;color:var(--muted);line-height:1.75;font-weight:300}
+.service-arrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gold);margin-top:1.5rem;
+  opacity:0;transform:translateX(-8px);transition:all 0.3s;
+}
+.service-card:hover .service-arrow{opacity:1;transform:translateX(0)}
+
+/* WHY */
+.why-section{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:700px;
+}
+.why-img{
+  position:relative;overflow:hidden;
+}
+.why-img-inner{
+  position:absolute;inset:-5%;
+  background:url('https://images.unsplash.com/photo-1588776814546-1ffbb45fc0ab?w=900&q=80') center/cover no-repeat;
+  transition:transform 0.8s ease;
+}
+.why-img:hover .why-img-inner{transform:scale(1.04)}
+.why-img-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 60%,var(--bg2) 100%);
+}
+.why-content{
+  background:var(--bg2);
+  padding:7rem 5vw 7rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.why-points{margin-top:3rem;display:flex;flex-direction:column;gap:0}
+.why-point{
+  display:flex;gap:2rem;align-items:flex-start;
+  padding:2rem 0;border-bottom:1px solid var(--border);
+  transition:padding 0.3s;
+}
+.why-point:first-child{padding-top:0}
+.why-point:last-child{border-bottom:none;padding-bottom:0}
+.why-point:hover{padding-left:0.5rem}
+.why-num{
+  font-family:var(--serif);font-size:1rem;font-weight:400;
+  color:var(--gold);opacity:0.5;min-width:2rem;padding-top:4px;
+  font-style:italic;
+}
+.why-point h4{
+  font-family:var(--serif);font-size:1.15rem;font-weight:400;
+  margin-bottom:0.5rem;color:var(--white);
+}
+.why-point p{font-size:0.83rem;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* TESTIMONIALS */
+.testimonials-section{background:var(--bg)}
+.reviews-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5rem;flex-wrap:wrap;gap:2rem}
+.reviews-count{
+  font-family:var(--serif);font-size:4rem;font-weight:400;
+  color:var(--gold);opacity:0.3;line-height:1;font-style:italic;
+}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.review{
+  background:var(--bg3);padding:2.5rem;
+  border:1px solid var(--border);
+  position:relative;overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+}
+.review:hover{transform:translateY(-4px);border-color:rgba(200,169,110,0.3)}
+.review-glyph{
+  font-family:var(--serif);font-size:5rem;font-weight:700;
+  color:var(--gold);opacity:0.1;line-height:0.6;
+  position:absolute;top:1.5rem;right:1.5rem;
+  font-style:italic;
+}
+.stars{color:var(--gold);font-size:0.75rem;letter-spacing:0.1em;margin-bottom:1.2rem}
+.review p{
+  font-size:0.9rem;color:rgba(245,242,236,0.65);
+  line-height:1.8;font-style:italic;margin-bottom:1.5rem;
+  font-weight:300;
+}
+.review-author{
+  font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--gold);font-weight:500;
+}
+
+/* CTA BAND */
+.cta-band{
+  padding:8rem 8vw;
+  background:var(--bg3);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:6rem;align-items:center;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.cta-band h2{color:var(--white)}
+.cta-band p{font-size:1rem;color:var(--muted);line-height:1.75;font-weight:300;margin-top:1rem}
+.cta-right{display:flex;flex-direction:column;gap:1.5rem}
+.cta-feature{display:flex;gap:1.2rem;align-items:center}
+.cta-feature-icon{
+  width:44px;height:44px;flex-shrink:0;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);
+}
+.cta-feature-icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5}
+.cta-feature p{font-size:0.85rem;color:var(--muted);line-height:1.5}
+.cta-feature strong{display:block;font-size:0.9rem;color:var(--white);font-weight:400;margin-bottom:0.1rem}
+.cta-actions{display:flex;gap:1rem;margin-top:1rem}
+
+/* CONTACT */
+.contact-section{
+  display:grid;grid-template-columns:1fr 1.4fr;
+  min-height:600px;
+}
+.contact-info{
+  background:var(--gold);
+  padding:7rem 4vw 7rem 8vw;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.contact-info .s-label{color:rgba(13,13,11,0.5)}
+.contact-info .s-label::before{background:rgba(13,13,11,0.3)}
+.contact-info h2{color:var(--bg);font-size:clamp(1.8rem,3vw,2.8rem)}
+.contact-info h2 em{color:rgba(13,13,11,0.6)}
+.contact-details{margin-top:3rem;display:flex;flex-direction:column;gap:2rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.c-icon{
+  width:18px;height:18px;flex-shrink:0;margin-top:3px;
+  color:rgba(13,13,11,0.5);
+}
+.c-icon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.5}
+.contact-item strong{
+  display:block;font-size:0.68rem;letter-spacing:0.15em;
+  text-transform:uppercase;color:rgba(13,13,11,0.5);margin-bottom:0.3rem;
+}
+.contact-item p{font-size:0.9rem;color:var(--bg);line-height:1.6;font-weight:300}
+
+.contact-form-wrap{
+  background:var(--bg2);
+  padding:7rem 5vw 7rem 5rem;
+  display:flex;flex-direction:column;justify-content:center;
+}
+.form-title{
+  font-family:var(--serif);font-size:1.8rem;font-weight:400;
+  color:var(--white);margin-bottom:2.5rem;
+}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1rem}
+.form-group label{
+  font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);font-weight:400;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-bottom:1px solid rgba(200,169,110,0.25);
+  padding:0.9rem 1rem;
+  font-family:var(--sans);font-size:0.9rem;
+  color:var(--white);outline:none;
+  transition:border-color 0.2s,background 0.2s;
+  width:100%;
+  -webkit-appearance:none;
+}
+.form-group select{cursor:pointer}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--gold);background:rgba(200,169,110,0.04);
+}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-submit{
+  background:var(--gold);color:var(--bg);border:none;
+  padding:1.1rem 2.5rem;font-family:var(--sans);
+  font-size:0.8rem;font-weight:500;letter-spacing:0.12em;
+  text-transform:uppercase;cursor:pointer;
+  transition:background 0.2s,transform 0.15s;
+  align-self:flex-start;margin-top:0.5rem;
+}
+.form-submit:hover{background:var(--gold2);transform:translateY(-2px)}
+
+/* FOOTER */
+footer{
+  background:var(--bg);
+  padding:2rem 8vw;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:1rem;
+  border-top:1px solid var(--border);
+}
+footer p{font-size:0.72rem;color:var(--muted)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes scrollAnim{
+  0%{top:-100%}100%{top:100%}
+}
+
+/* SCROLL REVEAL */
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity 0.8s ease,transform 0.8s ease;
+}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+.reveal-delay-4{transition-delay:0.4s}
+.reveal-delay-5{transition-delay:0.5s}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .services-grid{grid-template-columns:1fr 1fr}
+  .why-section{grid-template-columns:1fr}
+  .why-img{min-height:300px}
+  .reviews-grid{grid-template-columns:1fr}
+  .cta-band{grid-template-columns:1fr}
+  .contact-section{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .hero-stat{display:none}
+  .form-row{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .services-grid{grid-template-columns:1fr}
+  .strip{flex-direction:column}
+  .strip-item{border-right:none;border-bottom:1px solid var(--border)}
+  body{cursor:auto}
+  .cursor,.cursor-ring{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">Dental <span>La Mejostilla</span></a>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#opiniones">Opiniones</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+  <a href="#contacto" class="nav-btn">Pedir cita</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+
+  <div class="hero-stat">
+    <div class="hero-stat-num">+15</div>
+    <div class="hero-stat-label">años en Cáceres</div>
+  </div>
+
+  <div class="hero-tag">Dentista en Cáceres</div>
+  <h1>Tu sonrisa,<br>nuestro <em>arte</em></h1>
+  <p class="hero-sub">Clínica dental en el barrio de La Mejostilla. Tratamientos personalizados con tecnología de vanguardia y el trato cercano que mereces.</p>
+  <div class="hero-actions">
+    <a href="#contacto" class="btn-gold">Reservar cita</a>
+    <a href="#servicios" class="btn-outline">Ver servicios</a>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><span class="strip-dot"></span>Lunes – Viernes: 9:00 – 20:00</div>
+  <div class="strip-item"><span class="strip-dot"></span>Urgencias: 924 000 000</div>
+  <div class="strip-item"><span class="strip-dot"></span>Sin listas de espera</div>
+  <div class="strip-item"><span class="strip-dot"></span>Financiación sin intereses</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section services-section" id="servicios">
+  <div class="services-header">
+    <div>
+      <div class="s-label reveal">Nuestros tratamientos</div>
+      <h2 class="reveal reveal-delay-1">Todo lo que tu boca<br><em>necesita</em></h2>
+    </div>
+    <p class="reveal reveal-delay-2">Ofrecemos una atención integral con los tratamientos más demandados, siempre adaptados a cada paciente.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <h3>Ortodoncia</h3>
+      <p>Brackets metálicos, estéticos e invisibles. Corrección de maloclusiones para todas las edades con un resultado duradero y natural.</p>
+      <div class="service-arrow">Saber más →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-num">02</div>
+      <h3>Implantes</h3>
+      <p>Recupera dientes perdidos con implantes de titanio de última generación. Resultados con aspecto completamente natural.</p>
+      <div class="service-arrow">Saber más →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-num">03</div>
+      <h3>Estética Dental</h3>
+      <p>Blanqueamiento, carillas de porcelana y diseño de sonrisa. Transformamos tu imagen con tratamientos mínimamente invasivos.</p>
+      <div class="service-arrow">Saber más →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-num">04</div>
+      <h3>Periodoncia</h3>
+      <p>Tratamiento de encías y prevención de periodontitis. Mantenemos la base sana para que tus dientes duren toda la vida.</p>
+      <div class="service-arrow">Saber más →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-4">
+      <div class="service-num">05</div>
+      <h3>Odontopediatría</h3>
+      <p>Los más pequeños también merecen la mejor atención. Revisiones, selladores y flúor en un ambiente cercano y sin miedo.</p>
+      <div class="service-arrow">Saber más →</div>
+    </div>
+    <div class="service-card reveal reveal-delay-5">
+      <div class="service-num">06</div>
+      <h3>Revisiones y Prevención</h3>
+      <p>Chequeos completos con radiografías digitales y limpieza profesional. Detectamos problemas antes de que sean costosos.</p>
+      <div class="service-arrow">Saber más →</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why-section" id="nosotros">
+  <div class="why-img">
+    <div class="why-img-inner"></div>
+    <div class="why-img-overlay"></div>
+  </div>
+  <div class="why-content">
+    <div class="s-label reveal">Por qué elegirnos</div>
+    <h2 class="reveal reveal-delay-1">Calidad humana<br>y <em>tecnología</em><br>de vanguardia</h2>
+    <div class="why-points">
+      <div class="why-point reveal reveal-delay-2">
+        <div class="why-num">i</div>
+        <div>
+          <h4>Equipo con más de 15 años de experiencia</h4>
+          <p>Nuestros profesionales se forman continuamente para ofrecerte los tratamientos más actuales y seguros.</p>
+        </div>
+      </div>
+      <div class="why-point reveal reveal-delay-3">
+        <div class="why-num">ii</div>
+        <div>
+          <h4>Tecnología digital de última generación</h4>
+          <p>Escáner intraoral 3D, radiología digital de baja radiación y sistemas CAD/CAM para prótesis en el día.</p>
+        </div>
+      </div>
+      <div class="why-point reveal reveal-delay-4">
+        <div class="why-num">iii</div>
+        <div>
+          <h4>Trato cercano y personalizado</h4>
+          <p>Cada paciente es único. Escuchamos tus necesidades y diseñamos un plan de tratamiento hecho a tu medida.</p>
+        </div>
+      </div>
+      <div class="why-point reveal reveal-delay-5">
+        <div class="why-num">iv</div>
+        <div>
+          <h4>Precios transparentes y financiación</h4>
+          <p>Sin sorpresas. Presupuesto detallado antes de empezar y opciones de pago flexible sin intereses.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials-section" id="opiniones">
+  <div class="reviews-header">
+    <div>
+      <div class="s-label reveal">Opiniones de pacientes</div>
+      <h2 class="reveal reveal-delay-1">Lo que dicen quienes<br><em>nos conocen</em></h2>
+    </div>
+    <div class="reviews-count reveal">5.0★</div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review reveal">
+      <div class="review-glyph">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Llevaba años con miedo al dentista. Aquí me trataron con una paciencia y amabilidad que no había encontrado en ningún otro sitio. El resultado de mi ortodoncia es espectacular.</p>
+      <div class="review-author">María G. · Cáceres</div>
+    </div>
+    <div class="review reveal reveal-delay-2">
+      <div class="review-glyph">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Me pusieron dos implantes y el proceso fue mucho más sencillo de lo que esperaba. El equipo es muy profesional y siempre resuelven todas las dudas. Totalmente recomendable.</p>
+      <div class="review-author">Antonio R. · Cáceres</div>
+    </div>
+    <div class="review reveal reveal-delay-4">
+      <div class="review-glyph">"</div>
+      <div class="stars">★★★★★</div>
+      <p>Llevan a mis hijos desde pequeños y siempre van encantados. Saben cómo tratar a los niños para que no tengan miedo. La clínica es moderna y muy limpia. Nuestra clínica de confianza.</p>
+      <div class="review-author">Laura M. · Cáceres</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="cta-band">
+  <div>
+    <div class="s-label reveal">Primera visita sin compromiso</div>
+    <h2 class="reveal reveal-delay-1">¿Listo para mejorar<br><em>tu sonrisa</em>?</h2>
+    <p class="reveal reveal-delay-2">Pide tu primera revisión gratuita y descubre el tratamiento que más se adapta a ti. Sin esperas, sin sorpresas.</p>
+    <div class="cta-actions reveal reveal-delay-3">
+      <a href="#contacto" class="btn-gold">Reservar ahora</a>
+    </div>
+  </div>
+  <div class="cta-right reveal reveal-delay-2">
+    <div class="cta-feature">
+      <div class="cta-feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <p><strong>Sin lista de espera</strong>Cita disponible en menos de 48 horas</p>
+    </div>
+    <div class="cta-feature">
+      <div class="cta-feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <p><strong>Financiación flexible</strong>Paga tu tratamiento cómodamente, sin intereses</p>
+    </div>
+    <div class="cta-feature">
+      <div class="cta-feature-icon">
+        <svg viewBox="0 0 24 24"><path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </div>
+      <p><strong>Trato humano y cercano</strong>Un equipo que te acompaña en cada paso</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contacto">
+  <div class="contact-info">
+    <div class="s-label reveal">Dónde estamos</div>
+    <h2 class="reveal reveal-delay-1">Visítanos en<br><em>La Mejostilla</em></h2>
+    <div class="contact-details">
+      <div class="contact-item reveal reveal-delay-2">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+        <div>
+          <strong>Dirección</strong>
+          <p>Calle Ejemplo, 12 · Barrio La Mejostilla<br>10002 Cáceres</p>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-delay-3">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2A19.79 19.79 0 0111.81 19a19.5 19.5 0 01-6-6A19.79 19.79 0 013.09 4.18 2 2 0 015.06 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+        <div>
+          <strong>Teléfono</strong>
+          <p>924 000 000</p>
+        </div>
+      </div>
+      <div class="contact-item reveal reveal-delay-4">
+        <div class="c-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+        <div>
+          <strong>Horario</strong>
+          <p>Lun – Vie: 9:00 – 20:00<br>Sábado: 9:00 – 14:00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form-wrap">
+    <div class="form-title reveal">Solicitar cita previa</div>
+    <div class="form-row">
+      <div class="form-group reveal reveal-delay-1">
+        <label>Nombre</label>
+        <input type="text" placeholder="Tu nombre">
+      </div>
+      <div class="form-group reveal reveal-delay-2">
+        <label>Teléfono</label>
+        <input type="tel" placeholder="600 000 000">
+      </div>
+    </div>
+    <div class="form-group reveal reveal-delay-3">
+      <label>Tratamiento de interés</label>
+      <select>
+        <option value="">Selecciona un servicio</option>
+        <option>Ortodoncia</option>
+        <option>Implantes</option>
+        <option>Estética dental</option>
+        <option>Periodoncia</option>
+        <option>Odontopediatría</option>
+        <option>Revisión general</option>
+        <option>Urgencia</option>
+      </select>
+    </div>
+    <div class="form-group reveal reveal-delay-4">
+      <label>Mensaje (opcional)</label>
+      <textarea placeholder="Cuéntanos qué necesitas..."></textarea>
+    </div>
+    <button class="form-submit reveal reveal-delay-5">Enviar solicitud</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo">Dental <span>La Mejostilla</span></a>
+  <p>© 2025 Clínica Dental La Mejostilla · Cáceres</p>
+  <p>Aviso legal · Política de privacidad</p>
+</footer>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12;ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}animRing();
+document.querySelectorAll('a,button,.service-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.transform='translate(-50%,-50%) scale(1.8)';ring.style.borderColor='rgba(200,169,110,0.7)'});
+  el.addEventListener('mouseleave',()=>{ring.style.transform='translate(-50%,-50%) scale(1)';ring.style.borderColor='rgba(200,169,110,0.4)'});
+});
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Scroll reveal
+const revealEls=document.querySelectorAll('.reveal');
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}});
+},{threshold:0.12});
+revealEls.forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
